@@ -52,15 +52,18 @@ class WidgetConfigActivity : AppCompatActivity() {
         }
 
         btnSave.setOnClickListener {
-            val className = etClass.text.toString().trim()
+            val className = etClass.text.toString().trim().ifEmpty { "9А" }
             prefs.edit()
                 .putString("class_$appWidgetId", className)
                 .putInt("hour_$appWidgetId", selectedHour)
                 .putInt("minute_$appWidgetId", selectedMinute)
                 .apply()
 
-            val appWidgetManager = AppWidgetManager.getInstance(this)
-            ScheduleWidgetProvider.updateAppWidget(this, appWidgetManager, appWidgetId)
+            val updateIntent = Intent(this, ScheduleWidgetProvider::class.java).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(appWidgetId))
+            }
+            sendBroadcast(updateIntent)
 
             val resultValue = Intent().apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
@@ -70,4 +73,3 @@ class WidgetConfigActivity : AppCompatActivity() {
         }
     }
 }
-
