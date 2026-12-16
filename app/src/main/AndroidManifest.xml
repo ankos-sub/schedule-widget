@@ -10,7 +10,7 @@
         android:theme="@style/Theme.Material3.DayNight.NoActionBar">
 
         <receiver
-            android:name=".ScheduleWidgetProvider"
+            android:name="com.example.schedulewidget.ScheduleWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -21,7 +21,7 @@
         </receiver>
 
         <activity
-            android:name=".WidgetConfigActivity"
+            android:name="com.example.schedulewidget.WidgetConfigActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
@@ -30,4 +30,3 @@
 
     </application>
 </manifest>
-
